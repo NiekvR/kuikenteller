@@ -74,18 +74,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "kuiken-teller:build"
+            "buildTarget": "kuiken-teller:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "kuiken-teller:build:production"
+              "buildTarget": "kuiken-teller:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "kuiken-teller:build"
+            "buildTarget": "kuiken-teller:build"
           }
         },
         "test": {
