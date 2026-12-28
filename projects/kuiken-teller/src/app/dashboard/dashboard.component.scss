@@ -6,7 +6,7 @@
   mat-toolbar {
     flex: 0 0 64px;
   }
-
+  /* TODO(mdc-migration): The following rule targets internal classes of list that may no longer apply for the MDC version. */
   mat-list {
     overflow: auto;
   }
@@ -29,7 +29,7 @@
     justify-content: center;
     align-items: center;
 
-    .mat-card {
+    .mat-mdc-card {
       height: 175px;
 
       .button-container {

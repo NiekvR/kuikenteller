@@ -50,7 +50,7 @@
     </mat-list-item>
   </mat-list>
   <div class="overlay" *ngIf="loading || !!deletingSighting">
-    <mat-card *ngIf="loading">
+    <mat-card appearance="outlined" *ngIf="loading">
       <mat-card-content>
         <h2 class="example-h2">Versturen...</h2>
 
@@ -60,7 +60,7 @@
         </mat-progress-spinner>
       </mat-card-content>
     </mat-card>
-    <mat-card *ngIf="!!deletingSighting">
+    <mat-card appearance="outlined" *ngIf="!!deletingSighting">
       <mat-card-content>
         <h2 class="example-h2">Verwijderen</h2>
         <p>Weet u zeker dat u deze waarneming wilt verwijderen?</p>
