@@ -6,9 +6,10 @@ import {tap} from 'rxjs/operators';
 import {Auth, signInWithEmailAndPassword} from '@angular/fire/auth';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    standalone: false
 })
 export class LoginComponent implements OnInit {
 

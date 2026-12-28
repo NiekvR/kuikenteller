@@ -7,48 +7,49 @@ import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 
 @Component({
-  selector: 'tern-add-ticket',
-  templateUrl: './add-ticket.component.html',
-  styleUrls: ['./add-ticket.component.scss'],
-  animations: [
-    trigger('openClose', [
-      state('open', style({
-        height: '*'
-      })),
-      state('closed', style({
-        height: '0'
-      })),
-      transition('open => closed', [
-        animate('0.3s')
-      ]),
-      transition('closed => open', [
-        animate('0.5s')
-      ]),
-    ]),
-    trigger('step', [
-      state('1', style({
-        transform: '*'
-      })),
-      state('2', style({
-        transform: 'translate(-25%, 0)'
-      })),
-      state('3', style({
-        transform: 'translate(-50%, 0)'
-      })),
-      state('4', style({
-        transform: 'translate(-75%, 0)'
-      })),
-      transition('1 <=> 2', [
-        animate('0.5s')
-      ]),
-      transition('2 <=> 3', [
-        animate('0.5s')
-      ]),
-      transition('3 <=> 4', [
-        animate('0.5s')
-      ])
-    ]),
-  ],
+    selector: 'tern-add-ticket',
+    templateUrl: './add-ticket.component.html',
+    styleUrls: ['./add-ticket.component.scss'],
+    animations: [
+        trigger('openClose', [
+            state('open', style({
+                height: '*'
+            })),
+            state('closed', style({
+                height: '0'
+            })),
+            transition('open => closed', [
+                animate('0.3s')
+            ]),
+            transition('closed => open', [
+                animate('0.5s')
+            ]),
+        ]),
+        trigger('step', [
+            state('1', style({
+                transform: '*'
+            })),
+            state('2', style({
+                transform: 'translate(-25%, 0)'
+            })),
+            state('3', style({
+                transform: 'translate(-50%, 0)'
+            })),
+            state('4', style({
+                transform: 'translate(-75%, 0)'
+            })),
+            transition('1 <=> 2', [
+                animate('0.5s')
+            ]),
+            transition('2 <=> 3', [
+                animate('0.5s')
+            ]),
+            transition('3 <=> 4', [
+                animate('0.5s')
+            ])
+        ]),
+    ],
+    standalone: false
 })
 export class AddTicketComponent implements OnInit {
   @ViewChild('title', { static: false }) title;

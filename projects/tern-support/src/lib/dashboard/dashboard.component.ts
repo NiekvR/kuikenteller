@@ -4,9 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import {tick} from '@angular/core/testing';
 
 @Component({
-  selector: 'tern-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+    selector: 'tern-dashboard',
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss'],
+    standalone: false
 })
 export class DashboardComponent implements OnInit {
 

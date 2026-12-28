@@ -10,9 +10,10 @@ import {limit, orderBy} from '@angular/fire/firestore';
 import {Auth, signOut} from '@angular/fire/auth';
 
 @Component({
-  selector: 'app-admin',
-  templateUrl: './admin.component.html',
-  styleUrls: ['./admin.component.scss']
+    selector: 'app-admin',
+    templateUrl: './admin.component.html',
+    styleUrls: ['./admin.component.scss'],
+    standalone: false
 })
 export class AdminComponent implements OnInit, OnDestroy {
 

@@ -5,9 +5,10 @@ import { Preferences } from '../models/preferences.model';
 import {StorageService} from '../core/services/storage/storage.service';
 
 @Component({
-  selector: 'app-preferences',
-  templateUrl: './preferences.component.html',
-  styleUrls: ['./preferences.component.scss']
+    selector: 'app-preferences',
+    templateUrl: './preferences.component.html',
+    styleUrls: ['./preferences.component.scss'],
+    standalone: false
 })
 export class PreferencesComponent implements OnInit {
   public preferencesForm: FormGroup;

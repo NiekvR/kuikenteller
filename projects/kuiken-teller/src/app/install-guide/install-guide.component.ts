@@ -5,9 +5,10 @@ import {Browser} from './browser.enum';
 import {OS} from './os.enum';
 
 @Component({
-  selector: 'app-install-guide',
-  templateUrl: './install-guide.component.html',
-  styleUrls: ['./install-guide.component.scss']
+    selector: 'app-install-guide',
+    templateUrl: './install-guide.component.html',
+    styleUrls: ['./install-guide.component.scss'],
+    standalone: false
 })
 export class InstallGuideComponent implements OnInit {
 

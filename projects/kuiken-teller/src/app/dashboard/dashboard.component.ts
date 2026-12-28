@@ -10,9 +10,10 @@ import {SightingService} from '../core/services/sighting/sighting.service';
 import {CompressImageService} from '@ternwebdesign/compress-image';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+    selector: 'app-dashboard',
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss'],
+    standalone: false
 })
 export class DashboardComponent implements OnInit {
   private baseUrl = 'http://localhost:3000/api';

@@ -4,9 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import {Observable} from 'rxjs';
 
 @Component({
-  selector: 'tern-ticket',
-  templateUrl: './ticket.component.html',
-  styleUrls: ['./ticket.component.scss']
+    selector: 'tern-ticket',
+    templateUrl: './ticket.component.html',
+    styleUrls: ['./ticket.component.scss'],
+    standalone: false
 })
 export class TicketComponent implements OnInit {
   @HostBinding('class.new') get new() { return this.checkStatus(Status.NEW); }

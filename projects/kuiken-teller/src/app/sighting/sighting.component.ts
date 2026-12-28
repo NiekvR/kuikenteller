@@ -19,9 +19,10 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 }
 
 @Component({
-  selector: 'app-sighting',
-  templateUrl: './sighting.component.html',
-  styleUrls: ['./sighting.component.scss']
+    selector: 'app-sighting',
+    templateUrl: './sighting.component.html',
+    styleUrls: ['./sighting.component.scss'],
+    standalone: false
 })
 export class SightingComponent implements OnInit, OnDestroy {
   public uploadedSightings: Sighting[] = [];
