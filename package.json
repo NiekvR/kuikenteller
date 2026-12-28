@@ -1,6 +1,6 @@
 {
   "name": "tern-workspace",
-  "version": "1.2.4.3",
+  "version": "1.2.5.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -17,7 +17,7 @@
     "@angular/common": "^18.2.14",
     "@angular/compiler": "^18.2.14",
     "@angular/core": "^18.2.14",
-    "@angular/fire": "^7.6.1",
+    "@angular/fire": "^17.1.0",
     "@angular/forms": "^18.2.14",
     "@angular/material": "^17.3.10",
     "@angular/platform-browser": "^18.2.14",
