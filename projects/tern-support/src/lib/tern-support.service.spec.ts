@@ -6,7 +6,7 @@ describe('TernSupportService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: TernSupportService = TestBed.get(TernSupportService);
+    const service: TernSupportService = TestBed.inject(TernSupportService);
     expect(service).toBeTruthy();
   });
 });

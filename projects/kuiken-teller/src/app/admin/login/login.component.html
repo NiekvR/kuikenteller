@@ -5,25 +5,27 @@
   <form [formGroup]="loginForm">
     <span class="form-control">
       <input id="email"
-             type="text"
-             placeholder="Emailadres"
-             [class.invalid]="loginForm.controls.email.errors"
-             formControlName="email"
-             autocomplete="off"/>
+        type="text"
+        placeholder="Emailadres"
+        [class.invalid]="loginForm.controls.email.errors"
+        formControlName="email"
+        autocomplete="off"/>
       <label for="email" [class.invalid]="loginForm.controls.email.errors">Emailadres</label>
     </span>
     <span class="form-control">
       <input id="password"
-             type="password"
-             placeholder="Wachtwoord"
-             [class.invalid]="loginForm.controls.password.errors"
-             formControlName="password"
-             autocomplete="off"/>
+        type="password"
+        placeholder="Wachtwoord"
+        [class.invalid]="loginForm.controls.password.errors"
+        formControlName="password"
+        autocomplete="off"/>
       <label for="email" [class.invalid]="loginForm.controls.password.errors">Wachtwoord</label>
     </span>
-    <span *ngIf="!!loged && !permission" class="flex justify-content-center error error-message">
-      De admin heeft u nog geen toegang gegeven voor het gebruik van deze applicatie. Probeert u het later nog een keer.
-    </span>
+    @if (!!loged && !permission) {
+      <span class="flex justify-content-center error error-message">
+        De admin heeft u nog geen toegang gegeven voor het gebruik van deze applicatie. Probeert u het later nog een keer.
+      </span>
+    }
     <span class="flex space-between">
       <span class="flex flex-column">
       </span>

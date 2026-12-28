@@ -6,7 +6,7 @@ describe('CompressImageService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: CompressImageService = TestBed.get(CompressImageService);
+    const service: CompressImageService = TestBed.inject(CompressImageService);
     expect(service).toBeTruthy();
   });
 });

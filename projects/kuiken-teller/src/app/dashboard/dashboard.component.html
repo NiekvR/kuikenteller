@@ -5,9 +5,11 @@
         <mat-icon aria-label="Example icon-button with a heart icon">cloud_upload</mat-icon>
       </button>
       <span class="title-center">KuikenTeller</span>
-      <button *ngIf="isMobile" mat-icon-button color="primary" (click)="goToInstallGuide()" aria-label="ga naar toevoegen aan home pagina">
-        <mat-icon aria-label="Example icon-button with a heart icon">add_to_home_screen</mat-icon>
-      </button>
+      @if (isMobile) {
+        <button mat-icon-button color="primary" (click)="goToInstallGuide()" aria-label="ga naar toevoegen aan home pagina">
+          <mat-icon aria-label="Example icon-button with a heart icon">add_to_home_screen</mat-icon>
+        </button>
+      }
       <button mat-icon-button color="primary" (click)="goToPreferences()" aria-label="ga naar instellingen">
         <mat-icon aria-label="Example icon-button with a heart icon">person</mat-icon>
       </button>
@@ -16,15 +18,20 @@
       </button>
     </mat-toolbar-row>
   </mat-toolbar>
-<!--  <div class="p-15">-->
-<!--    Op dit moment is het niet mogelijk uw waarnemingen in te voeren. Dit is weer mogelijk vanaf aankomend voorjaar.-->
+  <!--  <div class="p-15">-->
+  <!--    Op dit moment is het niet mogelijk uw waarnemingen in te voeren. Dit is weer mogelijk vanaf aankomend voorjaar.-->
 <!--  </div>-->
-  <mat-list class="flex-grow">
-    <h3 mat-subheader>MELDINGEN - NIET GEÜPLOAD</h3>
-    <mat-divider></mat-divider>
-    <mat-list-item *ngFor="let sighting of sightings">
-      <img *ngIf="!sighting.photo" matListAvatar src="assets/logo-duckling.jpg" alt="lege afbeelding placeholder">
-      <img *ngIf="sighting.photo" matListAvatar [src]="sighting.photo" alt="geuploade afbeelding">
+<mat-list class="flex-grow">
+  <h3 mat-subheader>MELDINGEN - NIET GEÜPLOAD</h3>
+  <mat-divider></mat-divider>
+  @for (sighting of sightings; track sighting) {
+    <mat-list-item>
+      @if (!sighting.photo) {
+        <img matListAvatar src="assets/logo-duckling.jpg" alt="lege afbeelding placeholder">
+      }
+      @if (sighting.photo) {
+        <img matListAvatar [src]="sighting.photo" alt="geuploade afbeelding">
+      }
       <h3 matLine class="lowercase"> {{sighting.sigthingDate | date: 'dd MMMM yyyy HH:mm'}} </h3>
       <p matLine>
         <span> {{sighting.numberOfChicks}} kuikens</span>
@@ -34,11 +41,17 @@
         <mat-icon>delete</mat-icon>
       </button>
     </mat-list-item>
-    <h3 mat-subheader>MELDINGEN - GEÜPLOAD</h3>
-    <mat-divider></mat-divider>
-    <mat-list-item *ngFor="let sighting of uploaded">
-        <img *ngIf="!sighting.photo" matListAvatar src="assets/logo-duckling.jpg" alt="lege afbeelding placeholder">
-        <img *ngIf="sighting.photo" matListAvatar [src]="sighting.photo" alt="geuploade afbeelding">
+  }
+  <h3 mat-subheader>MELDINGEN - GEÜPLOAD</h3>
+  <mat-divider></mat-divider>
+  @for (sighting of uploaded; track sighting) {
+    <mat-list-item>
+      @if (!sighting.photo) {
+        <img matListAvatar src="assets/logo-duckling.jpg" alt="lege afbeelding placeholder">
+      }
+      @if (sighting.photo) {
+        <img matListAvatar [src]="sighting.photo" alt="geuploade afbeelding">
+      }
       <h3 matLine class="lowercase"> {{sighting.sigthingDate | date: 'dd MMMM yyyy HH:mm'}} </h3>
       <p matLine>
         <span> {{sighting.numberOfChicks}} kuikens</span>
@@ -48,31 +61,37 @@
         <mat-icon>delete</mat-icon>
       </button>
     </mat-list-item>
-  </mat-list>
-  <div class="overlay" *ngIf="loading || !!deletingSighting">
-    <mat-card appearance="outlined" *ngIf="loading">
-      <mat-card-content>
-        <h2 class="example-h2">Versturen...</h2>
-
-        <mat-progress-spinner
+  }
+</mat-list>
+@if (loading || !!deletingSighting) {
+  <div class="overlay">
+    @if (loading) {
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2 class="example-h2">Versturen...</h2>
+          <mat-progress-spinner
             class="example-margin"
             [mode]="'indeterminate'">
-        </mat-progress-spinner>
-      </mat-card-content>
-    </mat-card>
-    <mat-card appearance="outlined" *ngIf="!!deletingSighting">
-      <mat-card-content>
-        <h2 class="example-h2">Verwijderen</h2>
-        <p>Weet u zeker dat u deze waarneming wilt verwijderen?</p>
-        <div class="button-container">
-          <button mat-button color="primary" (click)="delete(false)">Annuleren</button>
-          <button mat-button color="primary" (click)="delete(true)">Ok</button>
-        </div>
-      </mat-card-content>
-    </mat-card>
+          </mat-progress-spinner>
+        </mat-card-content>
+      </mat-card>
+    }
+    @if (!!deletingSighting) {
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2 class="example-h2">Verwijderen</h2>
+          <p>Weet u zeker dat u deze waarneming wilt verwijderen?</p>
+          <div class="button-container">
+            <button mat-button color="primary" (click)="delete(false)">Annuleren</button>
+            <button mat-button color="primary" (click)="delete(true)">Ok</button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
   </div>
+}
 
-  <div class="footer">
-    <p (click)="goToSupport()">Voor vragen of ondersteuning klik hier...</p>
-  </div>
+<div class="footer">
+  <p (click)="goToSupport()">Voor vragen of ondersteuning klik hier...</p>
+</div>
 </div>

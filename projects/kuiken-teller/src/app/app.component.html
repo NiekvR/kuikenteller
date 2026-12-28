@@ -1,9 +1,13 @@
 <div class="background-container">
-  <div *ngIf="!openDetails" class="logo">
-    <img src="assets/logo/kuikenTeller-logo_512x512.png" alt="kuikenteller logo"/>
-    <h1>KuikenTeller</h1>
-  </div>
-  <div class="container flex flex-column" *ngIf="openDetails">
-    <router-outlet></router-outlet>
-  </div>
+  @if (!openDetails) {
+    <div class="logo">
+      <img src="assets/logo/kuikenTeller-logo_512x512.png" alt="kuikenteller logo"/>
+      <h1>KuikenTeller</h1>
+    </div>
+  }
+  @if (openDetails) {
+    <div class="container flex flex-column">
+      <router-outlet></router-outlet>
+    </div>
+  }
 </div>
