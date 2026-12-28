@@ -29,7 +29,6 @@ import { InstallGuideComponent } from './install-guide/install-guide.component';
 import {DeviceDetectorService} from 'ngx-device-detector';
 import {GlobalErrorHandler} from './core/services/error/error.handler';
 import {CoreModule} from './core/core.module';
-import {APIKEY} from '../api-key';
 import {LoginComponent} from './admin/login/login.component';
 import {AdminComponent} from './admin/admin/admin.component';
 import {initializeApp, provideFirebaseApp} from '@angular/fire/app';
@@ -69,7 +68,7 @@ registerLocaleData(localeNl);
     FormsModule,
     ReactiveFormsModule,
     AgmCoreModule.forRoot({
-      apiKey: APIKEY
+      apiKey: environment.google
     }),
     HttpClientModule,
     MatProgressSpinnerModule,

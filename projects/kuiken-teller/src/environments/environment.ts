@@ -13,7 +13,8 @@ export const environment = {
     messagingSenderId: "565934946321",
     appId: "1:565934946321:web:0aa3943023c35a320f99b0",
     measurementId: "G-FK5Y3NMQLB"
-  }
+  },
+  google: 'AIzaSyCuxi0uhsdWcvOA54QyraYEEO7Kbv5lIZ4'
 };
 
 /*
