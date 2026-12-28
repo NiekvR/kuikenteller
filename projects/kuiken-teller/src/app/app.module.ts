@@ -19,7 +19,7 @@ import {SafePipe} from './sighting/safe.pipe';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {registerLocaleData} from '@angular/common';
 import localeNl from '@angular/common/locales/nl-AW';
-import {HttpClientModule} from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {PreferencesComponent} from './preferences/preferences.component';
 import {PermissionGuardService} from './permission.guard';
 import {ServiceWorkerModule} from '@angular/service-worker';
@@ -49,55 +49,49 @@ export class DefaultIntl extends OwlDateTimeIntl {
 
 registerLocaleData(localeNl);
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    DashboardComponent,
-    SightingComponent,
-    SafePipe,
-    PreferencesComponent,
-    InstallGuideComponent,
-    LoginComponent,
-    AdminComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    MaterialModule,
-    FormsModule,
-    ReactiveFormsModule,
-    AgmCoreModule.forRoot({
-      apiKey: environment.google
-    }),
-    HttpClientModule,
-    MatProgressSpinnerModule,
-    MatSnackBarModule,
-    MatCheckboxModule,
-    ServiceWorkerModule.register('ngsw-worker.js', {enabled: environment.production}),
-    TernSupportModule,
-    OwlDateTimeModule,
-    OwlNativeDateTimeModule,
-    provideFirebaseApp(() => initializeApp(environment.firebase)),
-    CoreModule,
-    provideFirestore(() => getFirestore()),
-    provideStorage(() => getStorage()),
-    provideAuth(() => getAuth()),
-    MatDialogModule,
-    MatSnackBarModule
-  ],
-  providers: [
-    {provide: LOCALE_ID, useValue: 'nl-AW'},
-    {provide: MAT_DATE_LOCALE, useValue: 'nl-AW'},
-    {provide: OWL_DATE_TIME_LOCALE, useValue: 'nl-AW'},
-    {provide: OwlDateTimeIntl, useClass: DefaultIntl},
-    {provide: ErrorHandler, useClass: GlobalErrorHandler},
-    PermissionGuardService,
-    DeviceDetectorService
-  ],
-  bootstrap: [
-    AppComponent
-  ]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        DashboardComponent,
+        SightingComponent,
+        SafePipe,
+        PreferencesComponent,
+        InstallGuideComponent,
+        LoginComponent,
+        AdminComponent
+    ],
+    bootstrap: [
+        AppComponent
+    ], imports: [BrowserModule,
+        AppRoutingModule,
+        BrowserAnimationsModule,
+        MaterialModule,
+        FormsModule,
+        ReactiveFormsModule,
+        AgmCoreModule.forRoot({
+            apiKey: environment.google
+        }),
+        MatProgressSpinnerModule,
+        MatSnackBarModule,
+        MatCheckboxModule,
+        ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
+        TernSupportModule,
+        OwlDateTimeModule,
+        OwlNativeDateTimeModule,
+        provideFirebaseApp(() => initializeApp(environment.firebase)),
+        CoreModule,
+        provideFirestore(() => getFirestore()),
+        provideStorage(() => getStorage()),
+        provideAuth(() => getAuth()),
+        MatDialogModule,
+        MatSnackBarModule], providers: [
+        { provide: LOCALE_ID, useValue: 'nl-AW' },
+        { provide: MAT_DATE_LOCALE, useValue: 'nl-AW' },
+        { provide: OWL_DATE_TIME_LOCALE, useValue: 'nl-AW' },
+        { provide: OwlDateTimeIntl, useClass: DefaultIntl },
+        { provide: ErrorHandler, useClass: GlobalErrorHandler },
+        PermissionGuardService,
+        DeviceDetectorService,
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class AppModule {
 }

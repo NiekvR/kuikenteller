@@ -1,6 +1,6 @@
 import {Component, ElementRef, HostBinding, Input, OnInit} from '@angular/core';
 import {Status, Ticket, Type} from './ticket.model';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {Observable} from 'rxjs';
 
 @Component({

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {HttpClientModule} from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {DBConfig, NgxIndexedDBModule} from 'ngx-indexed-db';
 import {StorageService} from './services/storage/storage.service';
 import {SightingService} from './services/sighting/sighting.service';
@@ -55,18 +55,12 @@ const dbConfig: DBConfig  = {
   ]
 };
 
-@NgModule({
-  providers: [
-    StorageService,
-    SightingService
-  ],
-  imports: [
-    CommonModule,
-    HttpClientModule,
-    NgxIndexedDBModule.forRoot(dbConfig)
-  ],
-  exports: [
-    NgxIndexedDBModule
-  ]
-})
+@NgModule({ exports: [
+        NgxIndexedDBModule
+    ], imports: [CommonModule,
+        NgxIndexedDBModule.forRoot(dbConfig)], providers: [
+        StorageService,
+        SightingService,
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class CoreModule { }
