@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {DeviceDetectorService, DeviceInfo} from 'ngx-device-detector';
 import {Router} from '@angular/router';
 import {Browser} from './browser.enum';
@@ -8,6 +8,7 @@ import {OS} from './os.enum';
     selector: 'app-install-guide',
     templateUrl: './install-guide.component.html',
     styleUrls: ['./install-guide.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InstallGuideComponent implements OnInit {

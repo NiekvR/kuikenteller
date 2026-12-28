@@ -122,18 +122,21 @@
     "tern-support": {
       "projectType": "library",
       "root": "projects/tern-support",
-      "sourceRoot": "projects/tern-support/src",
+      "sourceRoot": "projects/tern-support",
       "prefix": "tern",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/tern-support/tsconfig.lib.json",
-            "project": "projects/tern-support/ng-package.json"
+            "outputPath": "dist/ternwebdesign-support"
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/tern-support/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },
@@ -150,18 +153,21 @@
     "tern-compress-image": {
       "projectType": "library",
       "root": "projects/tern-compress-image",
-      "sourceRoot": "projects/tern-compress-image/src",
+      "sourceRoot": "projects/tern-compress-image",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/tern-compress-image/tsconfig.lib.json",
-            "project": "projects/tern-compress-image/ng-package.json"
+            "outputPath": "dist/tern-compress-image"
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/tern-compress-image/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },

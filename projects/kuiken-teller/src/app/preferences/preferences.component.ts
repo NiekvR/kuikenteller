@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import { Preferences } from '../models/preferences.model';
@@ -8,6 +8,7 @@ import {StorageService} from '../core/services/storage/storage.service';
     selector: 'app-preferences',
     templateUrl: './preferences.component.html',
     styleUrls: ['./preferences.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PreferencesComponent implements OnInit {

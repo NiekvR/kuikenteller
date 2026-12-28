@@ -19,7 +19,7 @@ import {SafePipe} from './sighting/safe.pipe';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {registerLocaleData} from '@angular/common';
 import localeNl from '@angular/common/locales/nl-AW';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import {PreferencesComponent} from './preferences/preferences.component';
 import {PermissionGuardService} from './permission.guard';
 import {ServiceWorkerModule} from '@angular/service-worker';
@@ -91,7 +91,7 @@ registerLocaleData(localeNl);
         { provide: ErrorHandler, useClass: GlobalErrorHandler },
         PermissionGuardService,
         DeviceDetectorService,
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 export class AppModule {
 }

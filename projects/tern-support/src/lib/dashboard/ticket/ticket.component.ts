@@ -1,4 +1,4 @@
-import {Component, ElementRef, HostBinding, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, HostBinding, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Status, Ticket, Type} from './ticket.model';
 import { HttpClient } from '@angular/common/http';
 import {Observable} from 'rxjs';
@@ -7,6 +7,7 @@ import {Observable} from 'rxjs';
     selector: 'tern-ticket',
     templateUrl: './ticket.component.html',
     styleUrls: ['./ticket.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TicketComponent implements OnInit {

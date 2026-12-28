@@ -1,4 +1,7 @@
 {
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "name": "@ternwebdesign/compress-image",
   "version": "0.1.3",
   "peerDependencies": {

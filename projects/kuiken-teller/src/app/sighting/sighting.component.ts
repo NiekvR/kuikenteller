@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import { Sighting } from '../models/sighting.model';
 import { FormControl, FormGroupDirective, NgForm, Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
@@ -22,6 +22,7 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
     selector: 'app-sighting',
     templateUrl: './sighting.component.html',
     styleUrls: ['./sighting.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SightingComponent implements OnInit, OnDestroy {

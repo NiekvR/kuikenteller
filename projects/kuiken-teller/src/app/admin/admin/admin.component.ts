@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {SightingService} from '../../core/services/sighting/sighting.service';
 import {Sighting} from '../../models/sighting.model';
 import {from, ReplaySubject, Subscription} from 'rxjs';
@@ -13,6 +13,7 @@ import {Auth, signOut} from '@angular/fire/auth';
     selector: 'app-admin',
     templateUrl: './admin.component.html',
     styleUrls: ['./admin.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AdminComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Ticket, Communication, Status} from './ticket/ticket.model';
 import { HttpClient } from '@angular/common/http';
 import {tick} from '@angular/core/testing';
@@ -7,6 +7,7 @@ import {tick} from '@angular/core/testing';
     selector: 'tern-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DashboardComponent implements OnInit {

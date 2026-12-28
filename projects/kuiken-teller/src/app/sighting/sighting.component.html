@@ -300,7 +300,7 @@
   <div class="flex justify-content-center align-items-center h-100 overflow-hidden flex-column">
     <input hidden type="file" name="image" id="image" (change)="previewImage($event)" accept="image/*"/>
     @if (!base64textString) {
-      <button mat-fab color="primary" [disabled]="sighting?.uploaded" (click)="openImageSelector()" aria-label="voeg afbeelding toe">
+      <button mat-fab color="primary" [disabled]="$safeNavigationMigration(sighting?.uploaded)" (click)="openImageSelector()" aria-label="voeg afbeelding toe">
         <mat-icon>photo_camera</mat-icon>
       </button>
     }
